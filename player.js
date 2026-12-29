@@ -65,11 +65,13 @@
     project.querySelector('.caption').append(template.content.cloneNode(true));
     const toggle = project.querySelector('.toggle');
     const enlarge = project.querySelector('.expand');
+    const playLabel = toggle.getAttribute('aria-label');
+    const expandLabel = enlarge.getAttribute('aria-label');
     const player = { name, screen, video, enlarge, requested: null, visible: false };
     players.push(player);
 
     function syncButton() {
-      const text = video.paused ? 'Воспроизвести' : 'Пауза';
+      const text = video.paused ? playLabel : toggle.dataset.pause;
       toggle.setAttribute('aria-label', text + ' — ' + name);
       toggle.title = text;
       toggle.querySelector('use').setAttribute('href', video.paused ? '#play' : '#pause');
@@ -79,8 +81,8 @@
       if (player.requested) start(video);
       else video.pause();
     });
-    enlarge.setAttribute('aria-label', 'Развернуть видео — ' + name);
-    enlarge.title = 'Развернуть видео';
+    enlarge.setAttribute('aria-label', expandLabel + ' — ' + name);
+    enlarge.title = expandLabel;
     enlarge.addEventListener('click', () => openViewer(player));
     video.addEventListener('click', () => {
       if (!expanded) openViewer(player);

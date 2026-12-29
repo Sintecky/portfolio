@@ -4,22 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#131418">
-  <meta name="description" content="Никита Николаев — разработчик игр на Unity, C# и TypeScript. Геймплей Cam On! и «Госпиталя», опыт работы, контакты и резюме.">
+  <meta name="description" content="Никита Николаев — разработчик игр на TypeScript, Unity и C#. Клиент Merge Hotel Empire, геймплей Cam On! и «Госпиталя», резюме и контакты.">
   <title>Никита Николаев — разработчик игр</title>
   <link rel="canonical" href="https://sintecky.github.io/portfolio/">
+  <link rel="alternate" hreflang="ru" href="https://sintecky.github.io/portfolio/">
+  <link rel="alternate" hreflang="en" href="https://sintecky.github.io/portfolio/en/">
+  <link rel="alternate" hreflang="x-default" href="https://sintecky.github.io/portfolio/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
   <meta property="og:url" content="https://sintecky.github.io/portfolio/">
   <meta property="og:title" content="Никита Николаев — разработчик игр">
-  <meta property="og:description" content="Cam On! и «Госпиталь» — геймплей, моя работа над играми, контакты и резюме.">
+  <meta property="og:description" content="Моя работа над Merge Hotel Empire, геймплей Cam On! и «Госпиталя», контакты и резюме.">
   <meta property="og:image" content="https://sintecky.github.io/portfolio/assets/preview.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Никита Николаев, разработчик игр. Кадры из Cam On! и «Госпиталя».">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/gamepad.svg">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="player.js"></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script defer src="player.js?v=2"></script>
 </head>
 <body>
   <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -37,17 +41,21 @@
       <img src="assets/gamepad.svg" alt="" width="44" height="34">
       <span>Разработчик игр</span>
     </div>
-    <nav aria-label="Контакты">
-      <a class="contact email" href="mailto:heimdalrz@gmail.com">
-        <svg class="icon" aria-hidden="true"><use href="#mail"/></svg>heimdalrz@gmail.com
+    <nav class="contacts" aria-label="Контакты">
+      <a class="contact email" href="mailto:heimdalrz@gmail.com" aria-label="Написать на heimdalrz@gmail.com">
+        <svg class="icon" aria-hidden="true"><use href="#mail"/></svg><span class="address">heimdalrz@gmail.com</span><span class="short">Почта</span>
       </a>
       <a class="contact social" href="https://www.linkedin.com/in/nikita-nikolaev-39b1041ab" target="_blank" rel="noopener noreferrer">
         LinkedIn<svg class="icon" aria-hidden="true"><use href="#out"/></svg>
       </a>
-      <a class="resume" href="assets/nikita-nikolaev-resume.pdf" download="Nikita Nikolaev - Resume.pdf">
-        <svg class="icon" aria-hidden="true"><use href="#download"/></svg>Скачать резюме
-      </a>
     </nav>
+    <nav class="languages" aria-label="Язык сайта">
+      <a lang="ru" hreflang="ru" href="./" aria-label="Русский" title="Русский" aria-current="page">RU</a>
+      <a lang="en" hreflang="en" href="en/" aria-label="English" title="English">EN</a>
+    </nav>
+    <a class="resume" href="assets/nikita-nikolaev-resume.pdf" download="Nikita Nikolaev - Resume RU.pdf" type="application/pdf" hreflang="ru">
+      <svg class="icon" aria-hidden="true"><use href="#download"/></svg>Скачать резюме
+    </a>
   </header>
 
   <main class="wrap">
@@ -56,7 +64,7 @@
         <h1>Никита Николаев</h1>
         <span class="place"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Ларнака, Кипр</span>
       </div>
-      <p class="about">В&nbsp;<strong>Moon Active</strong> разрабатываю игры на&nbsp;<strong>TypeScript</strong>. Для своих проектов использую <strong>Unity</strong> и&nbsp;<strong>C#</strong>.</p>
+      <p class="about">В&nbsp;<strong>Moon Active</strong> разрабатываю игры на&nbsp;<strong>TypeScript</strong>. В&nbsp;GreenPixel отвечал за весь клиент <a href="#greenpixel">Merge Hotel Empire</a>. Свои игры делаю на&nbsp;<strong>Unity</strong> и&nbsp;<strong>C#</strong>.</p>
     </div>
 
     <section class="projects" aria-label="Игровые проекты">
@@ -74,7 +82,7 @@
           </a>
         </div>
         <p class="kind">Онлайн, 1–6 игроков<span></span>Unity, C#</p>
-        <p class="detail" id="cam-description">В одном режиме игроки борются за место в кадре, в другом повторяют фото по образцу. Я&nbsp;разработал систему оценки снимков с учётом ракурса и видимости объектов.</p>
+        <p class="detail" id="cam-description">В одном режиме игроки борются за место в кадре, в другом повторяют фото по образцу. Я&nbsp;разработал систему оценки снимков. Если ракурс и композиция совпадают, игрок может получить максимум баллов даже с другой точки.</p>
       </article>
       <article aria-labelledby="hospital" class="project" data-name="Госпиталь">
         <div class="screen">
@@ -87,7 +95,7 @@
           <h2 id="hospital">Госпиталь</h2>
         </div>
         <p class="kind">Локальный кооператив<span></span>Unity, C#</p>
-        <p class="detail" id="hospital-description">Врачи перевозят пациентов на колясках и на ходу бросают друг другу инструменты. Я&nbsp;работал над взаимодействием с&nbsp;предметами, состояниями пациентов и логикой операций.</p>
+        <p class="detail" id="hospital-description">Игроки возят пациентов в колясках и на ходу бросают друг другу инструменты. Я&nbsp;работал над этими механиками и создал систему графов, которая задаёт течение болезни и порядок действий во время операции.</p>
       </article>
     </section>
 
@@ -99,19 +107,27 @@
           <p>Разработчик игр на TypeScript</p>
           <span>июн 2025 — сейчас</span>
         </div>
-        <div class="job">
+        <div class="job" id="greenpixel">
           <h3>GreenPixel</h3>
-          <p>Клиентская разработка игр на TypeScript</p>
+          <p>Разработчик игр на TypeScript</p>
           <span>окт 2021 — июн 2025</span>
+          <div class="contributions">
+            <div class="game-link">
+              <a class="external" href="https://play.google.com/store/apps/details?id=puzzle.merge.hotel.empire" target="_blank" rel="noopener noreferrer" aria-label="Merge Hotel Empire в Google Play">Merge Hotel Empire<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+              <span>10 млн+ скачиваний в Google Play</span>
+            </div>
+            <p>Отвечал за весь клиент игры, включая механику объединения предметов, систему игровых событий и аналитику.</p>
+            <p>Автоматизировал подготовку отдельных сборок для QA. Команда могла проверить каждую фичу до слияния с основной веткой. Для задач в Jira настроил генерацию описаний изменений с помощью ИИ.</p>
+          </div>
         </div>
         <div class="job">
           <h3>Playgendary</h3>
-          <p>Интерактивная реклама игр на JavaScript</p>
+          <p>Разработчик интерактивной рекламы на JavaScript</p>
           <span>июн 2020 — окт 2021</span>
         </div>
         <div class="job">
           <h3>ERP Band</h3>
-          <p>Программирование на 1С</p>
+          <p>Программист 1С</p>
           <span>окт 2014 — июн 2020</span>
         </div>
       </div>
@@ -125,10 +141,10 @@
 
   <template id="buttons">
     <div class="actions">
-      <button type="button" class="toggle" aria-label="Смотреть">
+      <button type="button" class="toggle" aria-label="Воспроизвести" data-pause="Пауза">
         <svg class="icon" aria-hidden="true"><use href="#play"/></svg>
       </button>
-      <button type="button" class="expand" aria-label="Развернуть">
+      <button type="button" class="expand" aria-label="Развернуть видео">
         <svg class="icon" aria-hidden="true"><use href="#expand"/></svg>
       </button>
     </div>
