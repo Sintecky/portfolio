@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#131418">
-  <meta name="description" content="Никита Николаев — разработчик игр на TypeScript, Unity и C#. Браузерный клиент Merge Hotel Empire, геймплей Cam On! и «Госпиталя», резюме и контакты.">
+  <meta name="description" content="Никита Николаев — разработчик игр на TypeScript, Unity и C#. Опыт работы в Moon Active и GreenPixel, браузерный клиент Merge Hotel Empire и разработка с ИИ-агентами.">
   <title>Никита Николаев — разработчик игр</title>
   <link rel="canonical" href="https://sintecky.github.io/portfolio/">
   <link rel="alternate" hreflang="ru" href="https://sintecky.github.io/portfolio/">
@@ -15,20 +15,22 @@
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:url" content="https://sintecky.github.io/portfolio/">
   <meta property="og:title" content="Никита Николаев — разработчик игр">
-  <meta property="og:description" content="Моя работа над Merge Hotel Empire, геймплей Cam On! и «Госпиталя», контакты и резюме.">
+  <meta property="og:description" content="Moon Active, браузерный клиент Merge Hotel Empire, разработка с ИИ-агентами и резюме.">
   <meta property="og:image" content="https://sintecky.github.io/portfolio/assets/preview.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Никита Николаев, разработчик игр. Кадры из Cam On! и «Госпиталя».">
+  <meta property="og:image:alt" content="Никита Николаев, разработчик игр на TypeScript и Unity. Опыт работы и кадры из четырёх проектов.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/gamepad.svg">
-  <link rel="stylesheet" href="style.css?v=3">
-  <script defer src="player.js?v=2"></script>
+  <link rel="stylesheet" href="style.css?v=4">
+  <script defer src="player.js?v=4"></script>
 </head>
 <body>
   <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
     <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
     <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
     <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
     <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
     <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3.6" d="M8 5v14m8-14v14"/></symbol>
@@ -68,7 +70,7 @@
           <a class="to-projects" href="#projects">К проектам<svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
         </div>
       </div>
-      <p class="about">В&nbsp;<strong>Moon Active</strong> разрабатываю игры на&nbsp;<strong>TypeScript</strong>. Для собственных проектов использую <strong>Unity</strong>.</p>
+      <p class="about">В&nbsp;<strong>Moon Active</strong> разрабатываю игры на&nbsp;<strong>TypeScript</strong>, свои проекты делаю на&nbsp;<strong>Unity</strong>. Использую <strong>ИИ-агентов</strong> на всех этапах разработки — от прототипа до релиза.</p>
     </div>
 
     <div class="professional">
@@ -111,42 +113,79 @@
           <div><dt>Программирование</dt><dd>TypeScript, JavaScript, C#</dd></div>
           <div><dt>Движки и графика</dt><dd>Unity, Cocos, PixiJS, Spine</dd></div>
           <div><dt>Веб-технологии</dt><dd>HTML5, WebSocket</dd></div>
-          <div><dt>Инструменты</dt><dd>Git, Jira</dd></div>
+          <div><dt>ИИ-агенты</dt><dd>Codex, Claude, Hermes</dd></div>
+          <div><dt>Инструменты</dt><dd>Git, Jira, Playwright, MCP</dd></div>
         </dl>
       </section>
     </div>
 
-    <section class="projects" aria-labelledby="projects">
-      <h2 id="projects">Личные проекты</h2>
-      <article aria-labelledby="camera" class="project" data-name="Cam On!">
-        <div class="screen">
-          <video class="footage" muted playsinline loop controls preload="metadata" poster="assets/cam-on.jpg" aria-label="Геймплей Cam On!" aria-describedby="cam-description">
-            <source src="assets/cam-on.mp4" type="video/mp4">
-            <a href="assets/cam-on.mp4">Открыть видео Cam On!</a>
-          </video>
+    <section class="projects" aria-labelledby="projects" aria-roledescription="Карусель">
+      <div class="carousel-head">
+        <h2 id="projects">Личные проекты</h2>
+        <div class="carousel-nav" hidden>
+          <button type="button" class="previous" aria-label="Предыдущий проект" aria-controls="slides"><svg class="icon" aria-hidden="true"><use href="#prev"/></svg></button>
+          <span class="position" aria-hidden="true"><span>1</span> / 4</span>
+          <button type="button" class="next" aria-label="Следующий проект" aria-controls="slides"><svg class="icon" aria-hidden="true"><use href="#next"/></svg></button>
         </div>
-        <div class="caption">
-          <h3 id="camera" lang="en">Cam On!</h3>
-          <a class="external" href="https://store.steampowered.com/app/5850680/Cam_On/" target="_blank" rel="noopener noreferrer" aria-label="Cam On! в Steam">
-            Steam<svg class="icon" aria-hidden="true"><use href="#out"/></svg>
-          </a>
-        </div>
-        <p class="kind">Онлайн, 1–6 игроков<span></span>Unity, C#</p>
-        <p class="detail" id="cam-description">В одном режиме игроки борются за место в кадре, в другом повторяют фото по образцу.</p>
-      </article>
-      <article aria-labelledby="hospital" class="project" data-name="Госпиталь">
-        <div class="screen">
-          <video class="footage" muted playsinline loop controls preload="metadata" poster="assets/hospital.jpg" aria-label="Геймплей «Госпиталя»" aria-describedby="hospital-description">
-            <source src="assets/hospital.mp4" type="video/mp4">
-            <a href="assets/hospital.mp4">Открыть видео «Госпиталя»</a>
-          </video>
-        </div>
-        <div class="caption">
-          <h3 id="hospital">Госпиталь</h3>
-        </div>
-        <p class="kind">Локальный кооператив<span></span>Unity, C#</p>
-        <p class="detail" id="hospital-description">Игроки возят пациентов в колясках и на ходу бросают друг другу инструменты. Я&nbsp;работал над этими механиками и создал систему графов, которая задаёт течение болезни и порядок действий во время операции.</p>
-      </article>
+      </div>
+      <div id="slides" aria-live="polite" aria-atomic="true">
+        <article class="project" aria-labelledby="camera" data-name="Cam On!">
+          <div class="screen">
+            <a class="expand" href="assets/cam-on.mp4" aria-label="Смотреть видео — Cam On!" title="Смотреть видео — Cam On!">
+              <img width="384" height="216" class="preview" loading="lazy" src="assets/cam-on.jpg" data-loop="assets/cam-on.gif" alt="">
+              <span class="zoom"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
+            </a>
+            <button type="button" class="toggle" hidden aria-label="Воспроизвести GIF"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></button>
+          </div>
+          <div class="summary">
+            <div class="caption"><h3 id="camera">Cam On!</h3><a class="external" href="https://store.steampowered.com/app/5850680/Cam_On/" target="_blank" rel="noopener noreferrer" aria-label="Cam On! в Steam">Steam<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></div>
+            <p class="kind">Онлайн, 1–6 игроков<span></span>Unity, C#</p>
+            <p class="detail">Игроки повторяют снимок по образцу или соревнуются за место в кадре.</p>
+          </div>
+        </article>
+        <article class="project" aria-labelledby="loopwater" data-name="Loopwater">
+          <div class="screen">
+            <a class="expand" href="assets/loopwater-ru.mp4" aria-label="Смотреть видео — Loopwater" title="Смотреть видео — Loopwater">
+              <img width="384" height="216" class="preview" loading="lazy" src="assets/loopwater-ru.jpg" data-loop="assets/loopwater-ru.gif" alt="">
+              <span class="zoom"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
+            </a>
+            <button type="button" class="toggle" hidden aria-label="Воспроизвести GIF"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></button>
+          </div>
+          <div class="summary">
+            <div class="caption"><h3 id="loopwater">Loopwater</h3></div>
+            <p class="kind">Карточная игра<span></span>Unity, C#</p>
+            <p class="detail">В пошаговых боях игрок комбинирует карты, чтобы уклоняться от атак и усиливать выстрелы.</p>
+          </div>
+        </article>
+        <article class="project" aria-labelledby="break-everything" data-name="Break Everything">
+          <div class="screen">
+            <a class="expand" href="assets/break-everything.mp4" aria-label="Смотреть видео — Break Everything" title="Смотреть видео — Break Everything">
+              <img width="384" height="216" class="preview" loading="lazy" src="assets/break-everything.jpg" data-loop="assets/break-everything.gif" alt="">
+              <span class="zoom"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
+            </a>
+            <button type="button" class="toggle" hidden aria-label="Воспроизвести GIF"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></button>
+          </div>
+          <div class="summary">
+            <div class="caption"><h3 id="break-everything">Break Everything</h3></div>
+            <p class="kind">Симулятор сноса<span></span>Unity, C#</p>
+            <p class="detail">Экскаватором можно разобрать дом по частям, а погрузчиком собрать обломки.</p>
+          </div>
+        </article>
+        <article class="project" aria-labelledby="hospital" data-name="Госпиталь">
+          <div class="screen">
+            <a class="expand" href="assets/hospital.mp4" aria-label="Смотреть видео — Госпиталь" title="Смотреть видео — Госпиталь">
+              <img width="384" height="216" class="preview" loading="lazy" src="assets/hospital.jpg" data-loop="assets/hospital.gif" alt="">
+              <span class="zoom"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
+            </a>
+            <button type="button" class="toggle" hidden aria-label="Воспроизвести GIF"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></button>
+          </div>
+          <div class="summary">
+            <div class="caption"><h3 id="hospital">Госпиталь</h3></div>
+            <p class="kind">Локальный кооператив<span></span>Unity, C#</p>
+            <p class="detail">Игроки возят пациентов в колясках и на ходу бросают друг другу инструменты.</p>
+          </div>
+        </article>
+      </div>
     </section>
   </main>
 
@@ -155,16 +194,6 @@
     <a class="contact" href="mailto:heimdalrz@gmail.com">heimdalrz@gmail.com<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
   </footer>
 
-  <template id="buttons">
-    <div class="actions">
-      <button type="button" class="toggle" aria-label="Воспроизвести" data-pause="Пауза">
-        <svg class="icon" aria-hidden="true"><use href="#play"/></svg>
-      </button>
-      <button type="button" class="expand" aria-label="Развернуть видео">
-        <svg class="icon" aria-hidden="true"><use href="#expand"/></svg>
-      </button>
-    </div>
-  </template>
   <dialog id="viewer" aria-labelledby="expanded-title">
     <div class="toolbar">
       <span id="expanded-title"></span>

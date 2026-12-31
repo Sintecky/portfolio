@@ -1,103 +1,125 @@
 (() => {
+  const section = document.querySelector('.projects');
+  const slides = [...section.querySelectorAll('.project')];
+  const track = section.querySelector('#slides');
+  const nav = section.querySelector('.carousel-nav');
   const viewer = document.querySelector('#viewer');
-  const stage = viewer.querySelector('.stage');
-  const template = document.querySelector('#buttons');
+  const en = document.documentElement.lang === 'en';
+  const label = (ru, english) => en ? english : ru;
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const players = [];
-  let expanded = null;
+  let index = 0;
+  let animate = !motion.matches && !navigator.connection?.saveData;
+  let inView = !('IntersectionObserver' in window);
+  let returnTo = null;
+  let touch = null;
 
-  // Native controls remain usable if this browser cannot show the larger player.
-  if (!viewer.showModal || !('IntersectionObserver' in window)) return;
-
-  const start = video => {
-    const attempt = video.play();
-    if (attempt) attempt.catch(() => { /* The play button remains available. */ });
-  };
-
-  function updatePlayback() {
-    for (const player of players) {
-      if (expanded === player) continue;
-      const wantsPlayback = player.requested ?? !motion.matches;
-      const active = player.visible && !document.hidden && !expanded;
-      if (wantsPlayback && active) start(player.video);
-      else player.video.pause();
+  // Fetch only the active GIF, and let the full videos load on request.
+  for (const slide of slides) {
+    const img = slide.querySelector('img');
+    img.dataset.cover = img.getAttribute('src');
+    img.addEventListener('error', () => {
+      if (img.getAttribute('src') === img.dataset.loop) {
+        img.src = img.dataset.cover;
+        slide.querySelector('.toggle').hidden = true;
+      }
+    });
+  }
+  function updateMotion() {
+    for (const slide of slides) {
+      const img = slide.querySelector('img');
+      const playing = animate && !slide.hidden && inView && !document.hidden && !viewer.open;
+      const src = playing ? img.dataset.loop : img.dataset.cover;
+      if (img.getAttribute('src') !== src) img.src = src;
+      const toggle = slide.querySelector('.toggle');
+      toggle.title = animate ? label('Остановить GIF', 'Stop GIF') : label('Воспроизвести GIF', 'Play GIF');
+      toggle.setAttribute('aria-label', toggle.title + ' — ' + slide.dataset.name);
+      toggle.querySelector('use').setAttribute('href', animate ? '#pause' : '#play');
     }
   }
-
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      const current = players.find(p => p.screen === entry.target);
-      current.visible = entry.isIntersecting && entry.intersectionRatio >= .12;
-    }
-    updatePlayback();
-  }, { threshold: [0, .12] });
-
-  function openViewer(player) {
-    if (expanded) return;
-    expanded = player;
-    const { video } = player;
-    viewer.querySelector('#expanded-title').textContent = player.name;
-    updatePlayback();
-    video.controls = true;
-    stage.append(video);
-    viewer.showModal();
-    start(video);
+  function show(n) {
+    index = (n + slides.length) % slides.length;
+    slides.forEach((s, i) => {s.hidden = i !== index;});
+    nav.querySelector('.position span').textContent = index + 1;
+    updateMotion();
   }
-
-  viewer.querySelector('.dismiss').addEventListener('click', () => viewer.close());
-  viewer.addEventListener('click', event => {
-    if (event.target === viewer) viewer.close();
+  nav.querySelector('.next').onclick = () => show(index+1);
+  nav.querySelector('.previous').onclick = () => show(index-1);
+  section.addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+    e.preventDefault();
+    const focusInside = track.contains(e.target);
+    show({ArrowLeft:index-1, ArrowRight:index+1, Home:0, End:slides.length-1}[e.key]);
+    if (focusInside) slides[index].querySelector('.expand').focus({preventScroll:true});
   });
+  track.addEventListener('touchstart', e => {
+    touch = e.touches.length === 1 ? e.touches[0] : null;
+  }, {passive:true});
+  track.addEventListener('touchcancel', () => {touch = null;});
+  track.addEventListener('touchmove', e => {
+    if (!touch || !e.cancelable) return;
+    const dx = Math.abs(e.touches[0].clientX - touch.clientX);
+    const dy = Math.abs(e.touches[0].clientY - touch.clientY);
+    // Keep vertical scrolling native and stop horizontal swipes from starting a fling.
+    if (dx > 8 && dx > 1.6*dy) e.preventDefault();
+  }, {passive:false});
+  track.addEventListener('touchend', e => {
+    if (!touch) return;
+    const dx = e.changedTouches[0].clientX - touch.clientX;
+    const dy = e.changedTouches[0].clientY - touch.clientY;
+    touch = null;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < 1.6*Math.abs(dy)) return;
+    show(index + (dx < 0 ? 1 : -1));
+  }, {passive:true});
+  for (let i=0; i<slides.length; i++) {
+    const slide = slides[i];
+    slide.setAttribute('aria-label', label('Проект ', 'Project ') + (i+1) + label(' из ', ' of ') + slides.length + ' — ' + slide.dataset.name);
+    slide.removeAttribute('aria-labelledby');
+    const toggle = slide.querySelector('.toggle');
+    toggle.hidden = false;
+    toggle.onclick = () => { animate = !animate; updateMotion(); };
+    const link = slide.querySelector('.expand');
+    if (!viewer.showModal) continue;
+    link.setAttribute('aria-haspopup','dialog');
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.shiftKey || event.altKey || event.metaKey || event.button) return;
+      event.preventDefault();
+      returnTo = link;
+      const video = document.createElement('video');
+      video.controls = video.loop = video.muted = video.playsInline = true;
+      video.setAttribute('aria-label', link.getAttribute('aria-label'));
+      video.poster = slide.querySelector('img').dataset.cover;
+      video.src = link.href;
+      viewer.querySelector('#expanded-title').textContent = slide.dataset.name;
+      viewer.querySelector('.stage').replaceChildren(video);
+      viewer.showModal();
+      updateMotion();
+      video.play().catch(() => {});
+    });
+  }
+  viewer.querySelector('.dismiss').onclick = () => viewer.close();
+  viewer.onclick = e => { if (e.target === viewer) viewer.close(); };
   viewer.addEventListener('close', () => {
-    if (!expanded) return;
-    const { video, screen, enlarge } = expanded;
-    video.controls = false;
-    screen.append(video);
-    expanded = null;
-    updatePlayback();
-    enlarge.focus({ preventScroll: true });
-  });
-
-  for (const project of document.querySelectorAll('.project')) {
-    const name = project.dataset.name;
-    const video = project.querySelector('video');
-    const screen = project.querySelector('.screen');
-    project.querySelector('.caption').append(template.content.cloneNode(true));
-    const toggle = project.querySelector('.toggle');
-    const enlarge = project.querySelector('.expand');
-    const playLabel = toggle.getAttribute('aria-label');
-    const expandLabel = enlarge.getAttribute('aria-label');
-    const player = { name, screen, video, enlarge, requested: null, visible: false };
-    players.push(player);
-
-    function syncButton() {
-      const text = video.paused ? playLabel : toggle.dataset.pause;
-      toggle.setAttribute('aria-label', text + ' — ' + name);
-      toggle.title = text;
-      toggle.querySelector('use').setAttribute('href', video.paused ? '#play' : '#pause');
+    const video = viewer.querySelector('video');
+    if (video) {
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+      video.remove();
     }
-    toggle.addEventListener('click', () => {
-      player.requested = video.paused;
-      if (player.requested) start(video);
-      else video.pause();
+    returnTo?.focus({preventScroll:true});
+    updateMotion();
+  });
+  show(0);
+  nav.hidden = false;
+  section.classList.add('carousel');
+  document.addEventListener('visibilitychange', updateMotion);
+  motion.addEventListener?.('change', () => { animate = !motion.matches; updateMotion(); });
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      updateMotion();
     });
-    enlarge.setAttribute('aria-label', expandLabel + ' — ' + name);
-    enlarge.title = expandLabel;
-    enlarge.addEventListener('click', () => openViewer(player));
-    video.addEventListener('click', () => {
-      if (!expanded) openViewer(player);
-    });
-    video.addEventListener('play', syncButton);
-    video.addEventListener('pause', syncButton);
-    video.muted = true;
-    video.controls = false;
-    screen.style.backgroundImage = 'url("' + video.getAttribute('poster') + '")';
-    screen.style.backgroundSize = 'cover';
-    project.classList.add('interactive');
-    syncButton();
-    observer.observe(screen);
+    observer.observe(track);
   }
-
-  document.addEventListener('visibilitychange', updatePlayback);
-  motion.addEventListener?.('change', updatePlayback);
 })();
