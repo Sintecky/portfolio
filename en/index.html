@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#131418">
-  <meta name="description" content="Nikita Nikolaev, game developer working with TypeScript, Unity and C#. Explore my work on Merge Hotel Empire, watch Cam On! and Hospital gameplay, and download my resume.">
+  <meta name="description" content="Nikita Nikolaev, game developer working with TypeScript, Unity and C#. The browser-based client for Merge Hotel Empire, Cam On! and Hospital gameplay, and my resume.">
   <title>Nikita Nikolaev — Game Developer</title>
   <link rel="canonical" href="https://sintecky.github.io/portfolio/en/">
   <link rel="alternate" hreflang="ru" href="https://sintecky.github.io/portfolio/">
@@ -22,13 +22,14 @@
   <meta property="og:image:alt" content="Nikita Nikolaev, game developer. Gameplay from Cam On! and Hospital.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="../assets/gamepad.svg">
-  <link rel="stylesheet" href="../style.css?v=2">
+  <link rel="stylesheet" href="../style.css?v=3">
   <script defer src="../player.js?v=2"></script>
 </head>
 <body>
   <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
     <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
     <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
     <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
     <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3.6" d="M8 5v14m8-14v14"/></symbol>
     <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.7v14.6L19 12Z"/></symbol>
@@ -62,12 +63,61 @@
     <div class="intro">
       <div class="identity">
         <h1>Nikita Nikolaev</h1>
-        <span class="place"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Larnaca, Cyprus</span>
+        <div class="intro-links">
+          <span class="place"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Larnaca, Cyprus</span>
+          <a class="to-projects" href="#projects">View projects<svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+        </div>
       </div>
       <p class="about">I develop games in <strong>TypeScript</strong> at <strong>Moon Active</strong> and use <strong>Unity</strong> for my own projects.</p>
     </div>
 
-    <section class="projects" aria-label="Game projects">
+    <div class="professional">
+      <section class="work" aria-labelledby="career">
+        <h2 id="career">Experience</h2>
+        <div class="jobs">
+          <div class="job">
+            <h3>Moon Active</h3>
+            <p>TypeScript Game Developer</p>
+            <span>Jun 2025 – Present</span>
+          </div>
+          <div class="job" id="greenpixel">
+            <h3>GreenPixel</h3>
+            <p>TypeScript Game Developer</p>
+            <span>Oct 2021 – Jun 2025</span>
+            <div class="contributions">
+              <div class="game-link">
+                <a class="external" href="https://play.google.com/store/apps/details?id=puzzle.merge.hotel.empire" target="_blank" rel="noopener noreferrer" aria-label="Merge Hotel Empire on Google Play">Merge Hotel Empire<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+                <span>10M+ downloads on Google Play</span>
+              </div>
+              <p>I built the browser-based game client from scratch in TypeScript and maintained it after launch. I contributed to every aspect of development.</p>
+              <p>I helped automate team workflows, from sending QA an isolated build for each feature to closing epics in Jira.</p>
+            </div>
+          </div>
+          <div class="job">
+            <h3>Playgendary</h3>
+            <p>JavaScript Developer, Playable Ads</p>
+            <span>Jun 2020 – Oct 2021</span>
+          </div>
+          <div class="job">
+            <h3>ERP Band</h3>
+            <p>1C Developer</p>
+            <span>Oct 2014 – Jun 2020</span>
+          </div>
+        </div>
+      </section>
+      <section class="skills" aria-labelledby="skills">
+        <h2 id="skills">Key skills</h2>
+        <dl>
+          <div><dt>Programming</dt><dd>TypeScript, JavaScript, C#</dd></div>
+          <div><dt>Engines and graphics</dt><dd>Unity, Cocos, PixiJS, Spine</dd></div>
+          <div><dt>Web technologies</dt><dd>HTML5, WebSocket</dd></div>
+          <div><dt>Tools</dt><dd>Git, Jira</dd></div>
+        </dl>
+      </section>
+    </div>
+
+    <section class="projects" aria-labelledby="projects">
+      <h2 id="projects">Personal projects</h2>
       <article aria-labelledby="camera" class="project" data-name="Cam On!">
         <div class="screen">
           <video class="footage" muted playsinline loop controls preload="metadata" poster="../assets/cam-on.jpg" aria-label="Cam On! gameplay" aria-describedby="cam-description">
@@ -76,7 +126,7 @@
           </video>
         </div>
         <div class="caption">
-          <h2 id="camera" lang="en">Cam On!</h2>
+          <h3 id="camera" lang="en">Cam On!</h3>
           <a class="external" href="https://store.steampowered.com/app/5850680/Cam_On/" target="_blank" rel="noopener noreferrer" aria-label="Cam On! on Steam">
             Steam<svg class="icon" aria-hidden="true"><use href="#out"/></svg>
           </a>
@@ -92,45 +142,11 @@
           </video>
         </div>
         <div class="caption">
-          <h2 id="hospital">Hospital</h2>
+          <h3 id="hospital">Hospital</h3>
         </div>
         <p class="kind">Local co-op<span></span>Unity, C#</p>
         <p class="detail" id="hospital-description">Players wheel patients around the hospital and toss instruments to one another. I worked on those mechanics and built a graph system to model how illnesses progress and which steps each surgery requires.</p>
       </article>
-    </section>
-
-    <section class="work" aria-labelledby="career">
-      <h2 id="career">Experience</h2>
-      <div class="jobs">
-        <div class="job">
-          <h3>Moon Active</h3>
-          <p>TypeScript Game Developer</p>
-          <span>Jun 2025 – Present</span>
-        </div>
-        <div class="job" id="greenpixel">
-          <h3>GreenPixel</h3>
-          <p>TypeScript Game Developer</p>
-          <span>Oct 2021 – Jun 2025</span>
-          <div class="contributions">
-            <div class="game-link">
-              <a class="external" href="https://play.google.com/store/apps/details?id=puzzle.merge.hotel.empire" target="_blank" rel="noopener noreferrer" aria-label="Merge Hotel Empire on Google Play">Merge Hotel Empire<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
-              <span>10M+ downloads on Google Play</span>
-            </div>
-            <p>I’ve worked on the game from day one through the latest release. I contributed to every aspect of development and built the entire TypeScript client from scratch.</p>
-            <p>I automated per-feature builds so QA could test each change before it reached the main branch. I also used AI to generate change summaries for QA in Jira.</p>
-          </div>
-        </div>
-        <div class="job">
-          <h3>Playgendary</h3>
-          <p>JavaScript Developer, Playable Ads</p>
-          <span>Jun 2020 – Oct 2021</span>
-        </div>
-        <div class="job">
-          <h3>ERP Band</h3>
-          <p>1C Developer</p>
-          <span>Oct 2014 – Jun 2020</span>
-        </div>
-      </div>
     </section>
   </main>
 

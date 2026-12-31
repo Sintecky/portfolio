@@ -40,9 +40,9 @@ a:focus-visible, button:focus-visible, video:focus-visible {
 a, button { transition: color .18s, background-color .18s, border-color .18s }
 h1, h2, h3, p { margin: 0 }
 h1, h2, h3, .brand, .toolbar { font-family: var(--display) }
-h1, h2 { font-weight: 700; line-height: 1.15 }
+h1, h2, .caption h3 { font-weight: 700; line-height: 1.15 }
 h1 { font-size: clamp(36px, 4.78vw, 73px); letter-spacing: -.023em; word-spacing: .04em }
-h2 { font-size: clamp(23px, 2.02vw, 31px); letter-spacing: -.016em }
+h2, .caption h3 { font-size: clamp(22px, 1.85vw, 28px); letter-spacing: -.022em }
 h3 { font-weight: 500; font-size: 15px; letter-spacing: -.01em }
 .wrap { width: min(90%, 1360px); margin-inline: auto }
 .symbols { position: absolute; width: 0; height: 0; overflow: hidden }
@@ -115,9 +115,20 @@ h3 { font-weight: 500; font-size: 15px; letter-spacing: -.01em }
 .about strong { color: var(--ink); font-weight: 600 }
 .about a { color: var(--ink); text-decoration: underline; text-decoration-color: #878b97; text-underline-offset: .2em }
 #greenpixel { scroll-margin-top: 20px }
-.place { gap: 6px; margin-top: 12px; color: var(--muted); font-size: 15px }
+.intro-links, .to-projects { display: flex; align-items: center }
+.intro-links { flex-wrap: wrap; gap: 2px 22px; margin-top: 9px }
+.place { gap: 6px; color: var(--muted); font-size: 15px }
+.to-projects { padding: 5px 0; gap: 5px; font-size: 15px; color: var(--acid); font-weight: 600 }
+.to-projects .icon { width: 15px; height: 15px; stroke-width: 2.2 }
 .place .icon { width: 17px; height: 17px }
-.projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space) }
+.projects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px var(--space);
+  border-top: 1px solid var(--line);
+  padding: clamp(30px, 2.8vw, 45px) 0 clamp(36px, 3.8vw, 60px);
+}
+#projects { grid-column: 1 / -1; scroll-margin-top: 24px }
 .project { min-width: 0 }
 .screen {
   aspect-ratio: 16 / 9;
@@ -148,21 +159,25 @@ video { width: 100%; height: auto; aspect-ratio: 16 / 9; display: block; object-
   color: #e3e5e9;
 }
 .actions .icon { width: 19px; height: 19px }
-.work {
+.professional {
   display: grid;
-  grid-template-columns: minmax(230px, 1fr) 2.65fr;
-  gap: var(--space);
-  margin: clamp(45px, 4.2vw, 68px) 0 0;
-  padding: 42px 0 45px;
+  grid-template-columns: minmax(0, 2.45fr) minmax(302px, 1fr);
+  column-gap: clamp(36px, 4vw, 64px);
+  padding: clamp(28px, 2.5vw, 40px) 0 clamp(32px, 2.9vw, 46px);
   border-top: 1px solid var(--line);
 }
-.work h2 { font-size: clamp(20px, 1.64vw, 24px) }
-.job { display: grid; grid-template-columns: minmax(145px, .7fr) 2fr max-content; gap: 14px; font-size: 15px }
-.job + .job { border-top: 1px solid var(--line); margin-top: 17px; padding-top: 17px }
+.professional h2 { margin-bottom: 24px }
+.skills { padding-left: clamp(24px, 2.4vw, 36px); border-left: 1px solid var(--line) }
+.skills dl, .skills dd { margin: 0 }
+.skills dl { display: grid; gap: 19px }
+.skills dt { font-weight: 600; color: var(--ink); font-size: 15px }
+.skills dd { margin-top: 3px; color: #d3d5dd; font-size: 16px }
+.job { display: grid; grid-template-columns: minmax(146px, .68fr) 2fr 146px; gap: 10px 16px; font-size: 16px }
+.job + .job { border-top: 1px solid var(--line); margin-top: 15px; padding-top: 15px }
 .job p { color: #d3d5dd; text-wrap: pretty }
 .job > span { grid-column: -2 / -1; justify-self: end }
 .job span, footer { color: var(--muted); font-size: 14px }
-.contributions { grid-column: 2 / -1; max-width: 70ch; padding-bottom: 4px }
+.contributions { grid-column: 2 / -1; max-width: 75ch; padding-bottom: 2px }
 .contributions p { line-height: 1.5; margin-top: 7px; color: var(--secondary) }
 .game-link { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 14px }
 .game-link .external { padding: 0 }
@@ -185,7 +200,7 @@ html:has(dialog[open]) { overflow: hidden }
 @media (hover: hover) {
   .contact:hover, .about a:hover { color: var(--acid) }
   .languages a:not([aria-current]):hover { color: #fff; background: #31333a }
-  .external:hover { color: #e3ffbc }
+  .external:hover, .to-projects:hover { color: #e3ffbc }
   .resume:hover { background-color: #d3ff9f }
   .actions button:hover, .dismiss:hover { border-color: #5a6065; background-color: #31353b; color: var(--acid) }
 }
@@ -196,7 +211,11 @@ html:has(dialog[open]) { overflow: hidden }
   .intro { gap: 3%; padding-block: 36px 32px }
   .about { width: 37% }
   .screen { border-radius: 14px }
-  .work { grid-template-columns: 1fr; gap: 25px }
+  .professional { grid-template-columns: minmax(0,1fr); gap: 28px }
+  .professional h2 { margin-bottom: 19px }
+  .skills { padding: 26px 0 0; border-top: 1px solid var(--line); border-left: none }
+  .skills dl { grid-template-columns: 1.2fr 1.2fr 1fr .65fr; gap: 16px }
+  .skills dd { font-size: 15px }
   .caption { gap: 12px; margin-top: 15px }
 }
 @media (max-width: 970px) {
@@ -231,14 +250,17 @@ html:has(dialog[open]) { overflow: hidden }
   .intro { align-items: flex-start; flex-direction: column; padding: 30px 0 25px; gap: 16px }
   .identity { flex: auto }
   h1 { font-size: clamp(26px, 7.65vw, 48px) }
-  .place { font-size: 14px; margin-top: 9px }
+  .place, .to-projects { font-size: 14px }
+  .intro-links { margin-top: 5px; column-gap: 18px }
   .about { max-width: none; width: 100%; font-size: 16px }
-  .projects { grid-template-columns: 1fr; gap: 38px }
+  .projects { grid-template-columns: 1fr; gap: 19px }
+  .project + .project { margin-top: 17px }
   .caption { gap: 14px; margin-top: 14px }
   .kind { margin-top: 2px }
   .actions { gap: 7px }
   .actions button { width: 41px; height: 41px }
-  .work { margin-top: 39px; padding: 30px 0 33px }
+  .professional { padding: 25px 0 27px }
+  .skills dl { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px 18px }
   .job { grid-template-columns: auto 1fr; gap: 5px 12px }
   .job h3 { font-size: 14px }
   .job > span { grid-area: 1 / 2; justify-self: end; font-size: 13px }
@@ -261,7 +283,8 @@ html:has(dialog[open]) { overflow: hidden }
   .resume .icon { width: 17px }
   .top .contact { font-size: 13px }
   .email .icon { width: 16px }
-  h2 { font-size: 21px }
+  h2, .caption h3 { font-size: 21px }
+  .skills dt, .skills dd { font-size: 14px }
   .caption { gap: 10px }
   .external { font-size: 14px }
   .kind { font-size: 13px }
@@ -280,6 +303,7 @@ html:has(dialog[open]) { overflow: hidden }
   .actions { gap: 5px }
   .actions button { width: 36px; height: 36px }
   .job > span { font-size: 12px }
+  .skills dl { grid-template-columns: 1fr; gap: 12px }
   footer > span { display: none }
 }
 @media (max-height: 520px) and (orientation: landscape) {
